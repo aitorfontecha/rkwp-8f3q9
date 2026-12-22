@@ -593,7 +593,7 @@ const RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const today=new Date();today.setHours(0,0,0,0);
 const dparse=s=>{const [y,m,d]=String(s).split('-').map(Number);return new Date(y,(m||1)-1,d||1)};
 const daysBetween=(a,b)=>Math.round((b-a)/864e5);
-const songChip=d=>{const s=W.music&&W.music.song;if(!s||!s.url)return'';return `<a class="song a" style="--d:${d}" href="${esc(s.url)}" target="_blank" rel="noopener"><span class="pl"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2.5 1.5v7l6-3.5z" fill="currentColor"/></svg></span><span><b>${esc(UI.soundtrack)}: ${esc(s.title)}</b>${esc(s.artist?s.artist+' · ':'')}${esc(UI.song_hint)}</span></a>`};
+const songChip=d=>{const s=W.music&&W.music.song;if(!s||!s.title)return'';return `<span class="song a" style="--d:${d}"><span><b>${esc(UI.soundtrack)}: ${esc(s.title)}</b>${esc(s.artist||'')}</span></span>`};
 const crown=`<svg class="crown" viewBox="0 0 100 50" aria-hidden="true"><path d="M6 44 12 10l20 18L50 4l18 24 20-18 6 34z" fill="var(--lem)" stroke="var(--ink)" stroke-width="5" stroke-linejoin="round"/></svg>`;
 const split=(sp,dark)=>{if(!sp)return'';const a=+sp.a.value,b=+sp.b.value,t=a+b||1,wa=(a/t*100).toFixed(1),wb=(b/t*100).toFixed(1);
  return dark?`<div class="split"><div class="bar"><div style="width:${wa}%">${V(sp.a.value)}</div><div style="width:${wb}%">${V(sp.b.value)}</div></div><div class="lab"><span>${esc(sp.a.label)}</span><span>${esc(sp.b.label)}</span></div></div>`
